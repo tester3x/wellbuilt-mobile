@@ -84,3 +84,9 @@ output-*.log
 output-*-private.json
 # Local Gradle outputs for the in-repository Expo native module.
 /modules/wellbuilt-platform/android/build/
+
+# Operational exports and credential-bearing local diagnostics never belong in Git.
+*scratchpadprocessed.json
+*temp_processed.json
+*temp_rejected.json
+*temp_atlas1.json

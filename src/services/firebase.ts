@@ -1,4 +1,5 @@
 import {platformDelivery as delivery} from './platformDelivery';
+import { predictionScore } from '../domain/predictionScore';
 // src/services/firebase.ts
 // Firebase Realtime Database version - replaces OneDrive/Graph API
 // Much simpler: no OAuth, no access tokens, just HTTP calls to Firebase
@@ -1178,7 +1179,7 @@ export interface PerformanceRow {
   dateObj: Date;          // For filtering
   actualInches: number;   // What driver found
   predictedInches: number; // Calculated from prevBottom + growth
-  accuracy: number;       // 100 - abs((predicted - actual) / actual * 100)
+  accuracy: number;       // 100 + signed height error / prediction * 100
   isAnomaly?: boolean;    // True if excluded from average calculation
 }
 
@@ -1214,15 +1215,14 @@ export interface PerformanceResponse {
 // --- Helper functions for accuracy calculation ---
 
 /**
- * Calculate accuracy as percentage of actual
- * Returns predicted/actual * 100
+ * Directional performance relative to the fixed prediction.
+ * Returns 100 + (predicted-actual)/predicted * 100.
  * - 100% = perfect prediction
- * - >100% = over-predicted (e.g., 150% means predicted 50% too high)
- * - <100% = under-predicted (e.g., 98% means predicted 2% too low)
+ * - >100% = over-predicted; <100% = under-predicted
+ * Equal height errors either side of one prediction have equal deviations.
  */
 const calculateAccuracy = (predictedInches: number, actualInches: number): number => {
-  if (actualInches <= 0) return 0;
-  return (predictedInches / actualInches) * 100;
+  return predictionScore(predictedInches, actualInches) ?? 0;
 };
 
 /**
@@ -1243,7 +1243,7 @@ const normalizeRows = (rows: RawPullData[] | Record<string, RawPullData> | undef
  */
 const processRawPulls = (rawRows: RawPullData[]): PerformanceRow[] => {
   // Filter: need date, actual > 0, and predicted > 0
-  const filtered = rawRows.filter(row => row && row.d && row.a > 0 && row.p > 0);
+  const filtered = rawRows.filter(row => row && row.d && predictionScore(row.p, row.a) !== null);
 
   // Sort by date (oldest first) for consistent ordering
   const sorted = [...filtered].sort((a, b) => new Date(a.d).getTime() - new Date(b.d).getTime());
@@ -1295,7 +1295,7 @@ export const filterRowsByDate = (
 };
 
 /**
- * Convert raw accuracy (predicted/actual*100) to "real" accuracy (how close to 100%)
+ * Convert the directional prediction score to closeness (how close to 100%).
  * - 100% raw → 100% real (perfect)
  * - 104% raw → 96% real (4% off - over-predicted)
  * - 96% raw → 96% real (4% off - under-predicted)

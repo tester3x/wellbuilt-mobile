@@ -12,7 +12,7 @@
   "changes": "Approved display score100+100*(prediction-actual)/prediction, no physical production/AFR/barrels/raw-reading change. Prior591bd22 security containment retained.",
   "checks": "TypeScript, retired-code guard,4 pure score tests, actual service converter and full release gate passed. Full Jest1476 passed/7 failed across3 unchanged baseline harnesses: missingisActive/activeSliders mocks and last-pull refresh mocks. No claim of a fully passing suite.",
   "audit": "Fresh EAS read-only maximum116, no GitHub releases, native/installed152 and reservations152 before153; existing153 own reservation verified. See private wbm153-audit-refresh.json. Earlier153 packaging discarded after realizing inherited152 audit dates were stale; final build repeated after fresh audit on identical source, reservation unchanged.",
-  "verification": "APK package/version/signature/hash verified. Neither device installed: both disconnected before S24-first test. Keep152 until S24 validation.",
+  "verification": "S24 installed first in place, cold-launched and opened Gabriel2 performance through native well picker/tank double-tap. Actual11/26 row: predicted12ft9in153in, actual11ft3in135in, score111.8percent. XML evidence wbm153-s24-performance-loaded.xml. Same signed APK then installed Fold, both versions153 independently read back. No Fold job operated, no production pull or signed record changed.",
   "formulaExamples": {
     "predictionInches": 153,
     "actual135": 111.8,
@@ -21,5 +21,10 @@
   },
   "cloudBuild": false,
   "firebaseReport": "aiHandoffs/wellbuiltMobile/2026-11-26-laptop-codex-accuracy-report",
-  "dashboard": "Separate web formula unchanged; coordinate later to keep screens consistent."
+  "dashboard": "Separate web formula unchanged; coordinate later to keep screens consistent.",
+  "installed": {
+    "S24": 153,
+    "Fold": 153
+  },
+  "deviceVerifiedAt": "2026-11-26T23:46:16.826205+00:00"
 }

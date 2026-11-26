@@ -1,0 +1,25 @@
+{
+  "sourceCommit": "30ff85f727a63bf54c508a32bb1054d1e630ece0",
+  "versionCode": 153,
+  "versionName": "2.1.0",
+  "packageId": "com.wellbuiltmobile.app",
+  "sha256": "779bcfbb491ddf2d2945a19313f904c3040650242df33fac2eed991cad0899d7",
+  "signingCertificateSha256": "4c4f7b4de36380e6326ed5f9296907203b3283061f41b7b0f67ef496d64c814b",
+  "builtAtUtc": "2026-11-26T23:10:29.069910+00:00",
+  "localArtifact": "C:\\dev\\release-artifacts\\wbm153.apk",
+  "reservation": "android-release-v153",
+  "method": "Registered-home local Android SDK/JDK21/Gradle arm64-v8a, exact clean committed pushed reconciled source",
+  "changes": "Approved display score100+100*(prediction-actual)/prediction, no physical production/AFR/barrels/raw-reading change. Prior591bd22 security containment retained.",
+  "checks": "TypeScript, retired-code guard,4 pure score tests, actual service converter and full release gate passed. Full Jest1476 passed/7 failed across3 unchanged baseline harnesses: missingisActive/activeSliders mocks and last-pull refresh mocks. No claim of a fully passing suite.",
+  "audit": "Fresh EAS read-only maximum116, no GitHub releases, native/installed152 and reservations152 before153; existing153 own reservation verified. See private wbm153-audit-refresh.json. Earlier153 packaging discarded after realizing inherited152 audit dates were stale; final build repeated after fresh audit on identical source, reservation unchanged.",
+  "verification": "APK package/version/signature/hash verified. Neither device installed: both disconnected before S24-first test. Keep152 until S24 validation.",
+  "formulaExamples": {
+    "predictionInches": 153,
+    "actual135": 111.8,
+    "actual153": 100,
+    "actual171": 88.2
+  },
+  "cloudBuild": false,
+  "firebaseReport": "aiHandoffs/wellbuiltMobile/2026-11-26-laptop-codex-accuracy-report",
+  "dashboard": "Separate web formula unchanged; coordinate later to keep screens consistent."
+}

@@ -1,9 +1,9 @@
 # Level evidence and Chord setup
 
-The main well screen identifies a projected/saved level and a calculated
-post-pull bottom separately. Existing Last pull time is retained instead of
-duplicating its age. Rate evidence has its own timestamp when supplied by the
-server; legacy caches honestly show age unknown. Evidence is persisted in the
+Mike reviewed154 and removed the routine source wording as unnecessary:
+Last load already supplies the anchor and age.155 only displays exceptional
+provisional pulls, unverified tank setup, and a rate timestamp older than the
+current pull. Same-age or unknown-age rates add no extra row. Evidence is persisted in the
 existing local snapshot and requires no extra request, subscription or timer.
 Projection math, offline operation, raw observations and historical rates are
 unchanged. Unverified tank setups display an explicit warning.

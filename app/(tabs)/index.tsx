@@ -1430,8 +1430,8 @@ const WellView = React.memo(function WellView({ wellName, isActive, entryPrepare
   const statisticsPanel=(<>
 {/* Quick stats */}
       <View style={styles.statsSection}>
-        <Text testID="level-evidence" style={{color:'#94a3b8',textAlign:'center',fontSize:12}}>{levelEvidence(levelSnapshot)}</Text>
-        <Text testID="rate-evidence" style={{color:'#94a3b8',textAlign:'center',fontSize:12}}>{rateEvidence(levelSnapshot, flowMins)}</Text>
+        {!!levelEvidence(levelSnapshot) && <Text testID="level-evidence" style={{color:'#94a3b8',textAlign:'center',fontSize:12}}>{levelEvidence(levelSnapshot)}</Text>}
+        {!!rateEvidence(levelSnapshot, flowMins) && <Text testID="rate-evidence" style={{color:'#94a3b8',textAlign:'center',fontSize:12}}>{rateEvidence(levelSnapshot, flowMins)}</Text>}
         {wellConfig?.tankInfoStatus === 'unverified' && <Text testID="tank-calibration-evidence" style={{color:'#fbbf24',textAlign:'center',fontSize:12}}>Tank setup unverified · equalization assumed</Text>}
         <Pressable
           onPress={() => {

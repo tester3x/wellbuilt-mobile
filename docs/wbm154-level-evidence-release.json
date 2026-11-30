@@ -1,0 +1,14 @@
+{
+  "sourceCommit":"a55d3ce65e6652331b96dd509969676a717dc09e",
+  "versionCode":154,
+  "packageId":"com.wellbuiltmobile.app",
+  "apk":"C:/dev/release-artifacts/wbm154.apk",
+  "apkSha256":"614ecf86a9ea1484a7e6eaa37ce51502dd85296539fbea493ba31a1c03e7edd1",
+  "signingCertificateSha256":"4c4f7b4de36380e6326ed5f9296907203b3283061f41b7b0f67ef496d64c814b",
+  "reservation":"android-release-v154",
+  "method":"Registered-home exact committed clean source; local SDK/JDK/Gradle, no cloud build",
+  "checks":"27 focused tests, TypeScript, retirement and account recovery checks passed; unchanged backend56 tests passed",
+  "s24":"Installed in place; native level test blocked by pre-existing account-switch-pending screen, also seen before154 installation. Saved work preserved. Follow-up155 adds owner names to that message without changing guard behavior.",
+  "fold":"Untouched;153 retained",
+  "noBackendDeployment":true
+}

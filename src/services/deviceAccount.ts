@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {getFunctions,httpsCallable} from 'firebase/functions';
 import {getFirebaseApp,getFirebaseAuth,waitForAuthUser} from './firebaseAuthSession';
 import {createDeviceAccountClient,type DeviceAccountNative} from './deviceAccount.generated';
+import {accountSwitchNotice} from './accountSwitchNotice';
 const native=require('../../modules/wellbuilt-platform') as DeviceAccountNative|null;
 // A cold shared-login function exceeded 18s in the field. The old 15s
 // deadline discarded a successful server grant before it reached the device.
@@ -14,7 +15,7 @@ export async function restoreMobileDeviceAccount(){
   if(saved && (saved.driverId!==reply.access.owner.driverId||saved.companyId!==reply.access.owner.companyId)){
     for(const key of ['@wellbuilt_packet_queue','@wellbuilt_edit_ops','@wellbuilt_submitted_payloads']){
       const pending=JSON.parse(await AsyncStorage.getItem(key)||'null');
-      if(pending && (Array.isArray(pending)?pending.length:Object.keys(pending).length))throw Object.assign(Error('Mobile has saved work belonging to its previous account. Finish sending that work in the original account before changing this app.'),{code:'platform/account-switch-pending'});
+      if(pending && (Array.isArray(pending)?pending.length:Object.keys(pending).length))throw Object.assign(Error(accountSwitchNotice(saved.displayName,reply.access.profile.displayName||'')),{code:'platform/account-switch-pending'});
     }
   }
   await completeAuthenticatedSession({customToken:reply.customToken,driverId:reply.access.owner.driverId,displayName:reply.access.profile.displayName||'Driver',companyId:reply.access.owner.companyId,authMethod:'sso'});

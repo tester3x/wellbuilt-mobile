@@ -228,6 +228,8 @@ export async function clearAllLevelSnapshots(): Promise<void> {
 const SNAPSHOT_KEY = "@wellbuilt_level_snapshots";
 
 export interface LevelSnapshot {
+  provisionalBarrels?: boolean;
+  flowRateMeasuredAtUTC?: string;
   pipelineHoldingLevelFeet?: number;
   pipelineLevelAssumed?: boolean;
   routeType?: 'produced-water' | 'freshwater';
@@ -292,6 +294,7 @@ export async function saveLevelSnapshot(
   windowBblsDay?: number | null,
   overnightBblsDay?: number | null,
   overnightEstimatedTime?: boolean,
+  evidence?: { provisionalBarrels?: boolean; flowRateMeasuredAtUTC?: string },
 ): Promise<void> {
   try {
     if (Object.keys(cachedSnapshots).length === 0) await loadLevelSnapshots();
@@ -367,6 +370,8 @@ export async function saveLevelSnapshot(
       ?? (isDown && finalLevel > 0 ? finalLevel : undefined);
 
     cachedSnapshots[wellName] = {
+      provisionalBarrels: evidence ? evidence.provisionalBarrels === true : false,
+      flowRateMeasuredAtUTC: evidence ? evidence.flowRateMeasuredAtUTC : existingSnapshot?.flowRateMeasuredAtUTC,
       levelFeet: finalLevel,
       timestamp,
       responseTimestamp,

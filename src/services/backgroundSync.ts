@@ -75,6 +75,8 @@ export function getIsSyncing(): boolean {
 }
 
 interface ResponsePacket {
+  provisionalBarrels?: boolean;
+  flowRateMeasuredAtUTC?: string;
   pipelineRunning?: boolean;
   wellName: string;
   currentLevel: string;
@@ -179,7 +181,7 @@ export async function processResponsePacket(packet: ResponsePacket): Promise<voi
   const forceUpdate = packet.isEdit === true;
 
   if (wellIsDown || levelFeet > 0) {
-    await saveLevelSnapshot(packet.wellName, levelFeet, timestampForCalc, wellIsDown, packet.lastPullDateTime, lastPullBbls, packet.lastPullTopLevel, packet.lastPullBottomLevel, flowRate, flowRateMinutes, packet.lastPullDateTimeUTC, forceUpdate, windowBblsDay, overnightBblsDay, packet.overnightEstimatedTime === true);
+    await saveLevelSnapshot(packet.wellName, levelFeet, timestampForCalc, wellIsDown, packet.lastPullDateTime, lastPullBbls, packet.lastPullTopLevel, packet.lastPullBottomLevel, flowRate, flowRateMinutes, packet.lastPullDateTimeUTC, forceUpdate, windowBblsDay, overnightBblsDay, packet.overnightEstimatedTime === true, { provisionalBarrels: packet.provisionalBarrels, flowRateMeasuredAtUTC: packet.flowRateMeasuredAtUTC });
 
     // Schedule alert based on flow rate from snapshot (active wells only)
     const snapshot = getLevelSnapshotSync(packet.wellName);

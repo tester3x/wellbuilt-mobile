@@ -54,6 +54,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useWellLevelTransition } from '../../src/hooks/useWellLevelTransition';
 import { TankReadout } from '../../src/components/TankReadout';
+import { levelEvidence, rateEvidence } from '../../src/services/levelEvidence';
 import { useWellLevelDisplay } from '../../src/hooks/useWellLevelDisplay';
 import type { SharedValue } from 'react-native-reanimated';
 import { useTankFlip } from '../../src/hooks/useTankFlip';
@@ -1429,6 +1430,9 @@ const WellView = React.memo(function WellView({ wellName, isActive, entryPrepare
   const statisticsPanel=(<>
 {/* Quick stats */}
       <View style={styles.statsSection}>
+        <Text testID="level-evidence" style={{color:'#94a3b8',textAlign:'center',fontSize:12}}>{levelEvidence(levelSnapshot)}</Text>
+        <Text testID="rate-evidence" style={{color:'#94a3b8',textAlign:'center',fontSize:12}}>{rateEvidence(levelSnapshot, flowMins)}</Text>
+        {wellConfig?.tankInfoStatus === 'unverified' && <Text testID="tank-calibration-evidence" style={{color:'#fbbf24',textAlign:'center',fontSize:12}}>Tank setup unverified · equalization assumed</Text>}
         <Pressable
           onPress={() => {
             // Tap to peek effective tank math (bbl/in • bbl/ft); tap again to

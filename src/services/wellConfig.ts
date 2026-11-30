@@ -67,6 +67,8 @@ const CACHE_BINDER_KEY = "@wellbuilt_well_config_binder";
 const FIREBASE_DATABASE_URL = "https://wellbuilt-sync-default-rtdb.firebaseio.com";
 
 export interface WellConfig {
+  tankInfoStatus?: 'unverified' | 'verified';
+  tankInfoNote?: string;
   pipelineOperation?: {mode:string;holdingLevelFeet:number;productionMinutesPerFoot:number;levelBasis:string};
   routeType?: 'produced-water' | 'freshwater';
   displayName?: string;

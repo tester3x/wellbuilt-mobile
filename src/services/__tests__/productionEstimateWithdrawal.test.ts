@@ -39,6 +39,19 @@ describe('authoritative production estimate withdrawal', () => {
     expect(history.getLevelSnapshotSync('Test Well')?.overnightBblsDay).toBe(600);
   });
 
+  test('rate evidence survives offline restart without changing the level clock or learning a new rate', async()=>{
+    const {history,sync,packet}=await fixture();
+    await sync.processResponsePacket({...packet,provisionalBarrels:true,flowRateMeasuredAtUTC:'2026-10-19T10:00:00Z'});
+    const storage=(await import('@react-native-async-storage/async-storage')).default;
+    const saved=(storage.setItem as jest.Mock).mock.calls.filter(([key])=>key==='@wellbuilt_level_snapshots').at(-1)![1];
+    jest.resetModules();
+    const restartedStorage=(await import('@react-native-async-storage/async-storage')).default;
+    (restartedStorage.getItem as jest.Mock).mockResolvedValue(saved);
+    const restarted=await import('../wellHistory');
+    await restarted.loadLevelSnapshots();
+    expect(restarted.getLevelSnapshotSync('Test Well')).toMatchObject({provisionalBarrels:true,flowRateMeasuredAtUTC:'2026-10-19T10:00:00Z',flowRateMinutes:60,timestamp:Date.parse(packet.timestamp)});
+  });
+
   test('older responses cannot withdraw a newer proven reading or its estimates', async () => {
     const { history, sync, packet } = await fixture();
     await sync.processResponsePacket({ ...packet, timestamp: '2026-10-19T12:00:00Z', lastPullDateTimeUTC: '2026-10-19T12:00:00Z' });

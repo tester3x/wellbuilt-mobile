@@ -1,17 +1,40 @@
 {
-  "sourceCommit":"75889dffa938d9e586452be650ca71b734679d2c",
-  "versionCode":156,
-  "versionName":"2.1.0",
-  "packageId":"com.wellbuiltmobile.app",
-  "reservation":"android-release-v156",
-  "apk":"C:/dev/release-artifacts/wbm156.apk",
-  "apkSha256":"84695396f4e2e1948a4b6f2f24ada54663963ee377fe2d590bccb9b6c9863774",
-  "signingCertificateSha256":"4c4f7b4de36380e6326ed5f9296907203b3283061f41b7b0f67ef496d64c814b",
-  "buildMethod":"Registered-home exact committed clean/pushed source; local Android SDK/JDK/Gradle arm64-v8a; no cloud build",
-  "checks":"28 focused tests, TypeScript, retirement guard passed. Existing account recovery tests and unchanged backend56 tests passed. No broad-suite pass claim.",
-  "s24":{"installed":156,"labels":"Generic estimated/calculated/source and rate-age rows absent, visually and accessibility-tree verified","offline":"Wi-Fi0/mobile-data0; force-stop and cold launch, navigate to Gabriel2. Cached9ft8in/168bbl,55m0s/in,11h0m1s/ft,13bbl/dayON,lastload11/27/26 9:46AM11ft9in to4ft3in150bbl,nextloadTomorrow1:01AM match online. Gabriel1 down snapshot also retained at cold start.","restored":"Wi-Fi1/mobile-data1 independently read back","limitations":"Native restart verifies cached projection display; no hour-long production interval, artificial clock change or operational pull was used. Pure projection regressions verify elapsed-time growth. Initial prior-account protection seen before154 cleared by normal Suite handoff; no data clear or bypass.","evidence":["C:/dev/release-artifacts/wbm156-g2.xml","C:/dev/release-artifacts/wbm156-offline-g2.xml","C:/dev/release-artifacts/wbm156-online.png","C:/dev/release-artifacts/wbm156-offline.png"]},
-  "flowMath":"Unchanged. downSnapshot.ts, firebase.ts and app-local functions/index.js unchanged against153 source. No backend calculation deployment.",
-  "fold":"Untouched; no install, launch, job action, shift action or inspection change",
-  "other":"No new pickup, print, receipt or signed record created.155 reservation consumed; build stopped and never installed. Source156 includes clarified account-switch error with unchanged pending-work protection.",
-  "chord":"LG assigned Chord Energy; Chord route created with verified MAVERICK FED CTB and ICEMAN FED CTB identities. Tank setup/equalization unverified; no levels/rates/loads seeded. Watchdog chat capture/delivery wiring remains separate and is not claimed enabled by this app build. Exact chat names ICEMAN FED CTB (Chord) and MAVERICK FED CTB (Chord)."
+  "sourceCommit": "75889dffa938d9e586452be650ca71b734679d2c",
+  "versionCode": 156,
+  "versionName": "2.1.0",
+  "packageId": "com.wellbuiltmobile.app",
+  "reservation": "android-release-v156",
+  "apk": "C:/dev/release-artifacts/wbm156.apk",
+  "apkSha256": "84695396f4e2e1948a4b6f2f24ada54663963ee377fe2d590bccb9b6c9863774",
+  "signingCertificateSha256": "4c4f7b4de36380e6326ed5f9296907203b3283061f41b7b0f67ef496d64c814b",
+  "buildMethod": "Registered-home exact committed clean/pushed source; local Android SDK/JDK/Gradle arm64-v8a; no cloud build",
+  "checks": "28 focused tests, TypeScript, retirement guard passed. Existing account recovery tests and unchanged backend56 tests passed. No broad-suite pass claim.",
+  "s24": {
+    "installed": 156,
+    "labels": "Generic estimated/calculated/source and rate-age rows absent, visually and accessibility-tree verified",
+    "offline": "Wi-Fi0/mobile-data0; force-stop and cold launch, navigate to Gabriel2. Cached9ft8in/168bbl,55m0s/in,11h0m1s/ft,13bbl/dayON,lastload11/27/26 9:46AM11ft9in to4ft3in150bbl,nextloadTomorrow1:01AM match online. Gabriel1 down snapshot also retained at cold start.",
+    "restored": "Wi-Fi1/mobile-data1 independently read back",
+    "limitations": "Native restart verifies cached projection display; no hour-long production interval, artificial clock change or operational pull was used. Pure projection regressions verify elapsed-time growth. Initial prior-account protection seen before154 cleared by normal Suite handoff; no data clear or bypass.",
+    "evidence": [
+      "C:/dev/release-artifacts/wbm156-g2.xml",
+      "C:/dev/release-artifacts/wbm156-offline-g2.xml",
+      "C:/dev/release-artifacts/wbm156-online.png",
+      "C:/dev/release-artifacts/wbm156-offline.png"
+    ]
+  },
+  "flowMath": "Unchanged. downSnapshot.ts, firebase.ts and app-local functions/index.js unchanged against153 source. No backend calculation deployment.",
+  "fold": "User-authorized in-place156 installed2026-11-29local; ADB readback156 and independently pulled base.apk SHA256 matches84695396f4e2e1948a4b6f2f24ada54663963ee377fe2d590bccb9b6c9863774. App not launched; no job/shift/inspection operation.",
+  "other": "No new pickup, print, receipt or signed record created.155 reservation consumed; build stopped and never installed. Source156 includes clarified account-switch error with unchanged pending-work protection.",
+  "chord": "LG assigned Chord Energy; Chord route created with verified MAVERICK FED CTB and ICEMAN FED CTB identities. Tank setup/equalization unverified; no levels/rates/loads seeded. Watchdog chat capture/delivery wiring remains separate and is not claimed enabled by this app build. Exact chat names ICEMAN FED CTB (Chord) and MAVERICK FED CTB (Chord).",
+  "chordDefaultRule": {
+    "configured": true,
+    "workers": [
+      "ROG",
+      "HP"
+    ],
+    "rule": "Unnamed valid level posts default to the sole ICEMAN FED CTB or MAVERICK FED CTB well in its respective (Chord) chat.",
+    "tests": "Four actual-parser synthetic checks passed: unnamed slash top/bottom + written barrels, and labelled top/bottom + written barrels, in both scopes.",
+    "delivery": "New channels held for calibration and LG sender ownership review; capture and parsing active; no history resend or inferred LG load.",
+    "privateReceipt": "C:/dev/release-artifacts/chord-default-rule-receipt-20261129.json"
+  }
 }

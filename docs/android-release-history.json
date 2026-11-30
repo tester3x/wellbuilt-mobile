@@ -979,7 +979,7 @@
         ]
       },
       "flowMath": "Unchanged. downSnapshot.ts, firebase.ts and app-local functions/index.js unchanged against153 source. No backend calculation deployment.",
-      "fold": "Untouched; no install, launch, job action, shift action or inspection change",
+      "fold": "User-authorized in-place156 installed2026-11-29local; ADB readback156 and independently pulled base.apk SHA256 matches84695396f4e2e1948a4b6f2f24ada54663963ee377fe2d590bccb9b6c9863774. App not launched; no job/shift/inspection operation.",
       "other": "No new pickup, print, receipt or signed record created.155 reservation consumed; build stopped and never installed. Source156 includes clarified account-switch error with unchanged pending-work protection.",
       "chord": "LG assigned Chord Energy; Chord route created with verified MAVERICK FED CTB and ICEMAN FED CTB identities. Tank setup/equalization unverified; no levels/rates/loads seeded. Watchdog chat capture/delivery wiring remains separate and is not claimed enabled by this app build. Exact chat names ICEMAN FED CTB (Chord) and MAVERICK FED CTB (Chord).",
       "builtAt": "2026-11-30T03:58:41.922Z"

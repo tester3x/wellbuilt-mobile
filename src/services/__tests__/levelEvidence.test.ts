@@ -12,6 +12,7 @@ test('legacy cache is never relabelled as a measured gauge or given a made-up ra
   expect(levelEvidence({...snapshot,lastPullBbls:undefined},now)).toContain('Saved level');
   expect(rateEvidence(snapshot,0,now)).toContain('age unknown');
   expect(rateEvidence({...snapshot,flowRateMeasuredAtUTC:new Date(now-3600000).toISOString()},0,now)).toContain('1h ago');
+  expect(rateEvidence({...snapshot,flowRateMeasuredAtUTC:new Date(snapshot.timestamp).toISOString()},0,now)).toBe('Rate: saved production estimate');
 });
 test('provisional, down, missing and pipeline evidence remain distinct',()=>{
   expect(levelEvidence({...snapshot,provisionalBarrels:true},now)).toContain('Provisional pull');

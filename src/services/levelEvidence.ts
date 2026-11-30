@@ -22,5 +22,8 @@ export function rateEvidence(snapshot: LevelSnapshot | null | undefined, fallbac
   if (snapshot?.pipelineHoldingLevelFeet != null) return 'Rate: configured pipeline production';
   if (!(snapshot?.flowRateMinutes || fallbackRate)) return 'Rate: not available';
   const measured = snapshot?.flowRateMeasuredAtUTC ? Date.parse(snapshot.flowRateMeasuredAtUTC) : undefined;
-  return `Rate: ${snapshot?.flowRateMinutes ? 'saved production estimate' : 'configured estimate'} · ${evidenceAge(measured, now)}`;
+  const samePull = measured != null && Number.isFinite(measured) && snapshot != null
+    && Math.abs(measured - snapshot.timestamp) < 60000;
+  const age = samePull ? '' : ` · ${evidenceAge(measured, now)}`;
+  return `Rate: ${snapshot?.flowRateMinutes ? 'saved production estimate' : 'configured estimate'}${age}`;
 }

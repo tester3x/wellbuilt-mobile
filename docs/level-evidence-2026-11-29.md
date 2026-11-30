@@ -1,9 +1,10 @@
 # Level evidence and Chord setup
 
 Mike reviewed154 and removed the routine source wording as unnecessary:
-Last load already supplies the anchor and age.155 only displays exceptional
-provisional pulls, unverified tank setup, and a rate timestamp older than the
-current pull. Same-age or unknown-age rates add no extra row. Evidence is persisted in the
+Last load already supplies the anchor and age. Only exceptional provisional
+pulls and unverified tank setup are displayed. Rate age does not imply the
+last-known rate is invalid after downtime; no rate age row is displayed.
+Evidence is persisted in the
 existing local snapshot and requires no extra request, subscription or timer.
 Projection math, offline operation, raw observations and historical rates are
 unchanged. Unverified tank setups display an explicit warning.
@@ -38,3 +39,7 @@ receipt: C:/dev/release-artifacts/chord-setup-receipt-20261129.json.
 
 Native S24 validation and signed build receipt will be recorded after build.
 The Fold is out of scope and remains untouched.
+
+155 was reserved but its build was stopped before release after Mike requested
+removing rate-age notices as well. No155 APK was installed.156 carries the
+final simplified display. The155 reservation remains consumed and unchanged.

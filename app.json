@@ -48,7 +48,7 @@
         "INTERNET"
       ],
       "package": "com.wellbuiltmobile.app",
-      "versionCode": 155
+      "versionCode": 156
     },
     "web": {
       "output": "static",

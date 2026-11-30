@@ -14,10 +14,3 @@ export function levelEvidence(snapshot: LevelSnapshot | null | undefined, _now =
   return snapshot?.provisionalBarrels ? 'Provisional pull' : '';
 }
 
-export function rateEvidence(snapshot: LevelSnapshot | null | undefined, fallbackRate: number, now = Date.now()): string {
-  if (snapshot?.pipelineHoldingLevelFeet != null) return '';
-  if (!(snapshot?.flowRateMinutes || fallbackRate)) return '';
-  const measured = snapshot?.flowRateMeasuredAtUTC ? Date.parse(snapshot.flowRateMeasuredAtUTC) : undefined;
-  return measured != null && Number.isFinite(measured) && snapshot != null && measured <= now
-    && measured < snapshot.timestamp - 60000 ? `Rate last updated ${evidenceAge(measured, now)}` : '';
-}

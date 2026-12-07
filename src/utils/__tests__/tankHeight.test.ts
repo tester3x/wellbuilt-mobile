@@ -48,7 +48,8 @@ test.each([20, 25])('actual tank screen converts water fraction and clamps slide
   expect(display).toHaveBeenCalledWith({value:10/height},height,true,.3,true,1000/6);
   const callback = variable('handleSliderChange').initializer as ts.CallExpression;
   execute(callback.arguments[0].getText(ast), { tankHeightFeet: height, wellConfig: { loadLine: 1.33, allowedBottom: 3 }, displayFeet: 10,
-    setSliderFeet: slider, saveSliderPosition: saved, wellName: 'Test' })(30);
+    isActive:true, sliderLocked:false, wellDown:false, resetSliderLockTimer:jest.fn(), sliderEditRevision:{current:0},
+    sliderDragBasis:{current:null}, setSliderFeet: slider, saveSliderPosition: saved, wellName: 'Test' })(30);
   expect(slider).toHaveBeenCalledWith(height);
   expect(saved).toHaveBeenCalledWith('Test', height);
   const maximum = find(n => ts.isJsxAttribute(n) && n.name.getText(ast) === 'maximumValue') as ts.JsxAttribute;
@@ -69,7 +70,8 @@ test('actual shared freshwater slider increases positive delivery and retains ca
  const variable=find(n=>ts.isVariableDeclaration(n)&&n.name.getText(ast)==='handleSliderChange') as ts.VariableDeclaration;
  const callback=variable.initializer as ts.CallExpression;
  const setSliderFeet=jest.fn();
- const change=execute(callback.arguments[0].getText(ast),{wellConfig:{routeType:'freshwater'},planningFeet:13.5,tankHeightFeet:20,setSliderFeet});
+ const change=execute(callback.arguments[0].getText(ast),{wellConfig:{routeType:'freshwater'},planningFeet:13.5,tankHeightFeet:20,setSliderFeet,
+  isActive:true,sliderLocked:false,wellDown:false,resetSliderLockTimer:jest.fn(),sliderEditRevision:{current:0}});
  change(2);expect(setSliderFeet).toHaveBeenLastCalledWith(2);
  change(200/60);expect(setSliderFeet).toHaveBeenLastCalledWith(200/60);
  change(100);expect(setSliderFeet).toHaveBeenLastCalledWith(6.5);

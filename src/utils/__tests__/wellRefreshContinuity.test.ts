@@ -31,6 +31,7 @@ function harness(snapshot: unknown = null, previousWell = 'Olson') {
   const scope = {
     resolveTankHeight,
     wellName: 'Olson', entryPrepared:true, lastPullWellRef: { current: previousWell },
+    sliderEditRevision:{current:0}, sliderDraggingRef:{current:false},
     getWellConfig: jest.fn(() => config), setWellConfig: jest.fn(),
     readWellDisplayData: jest.fn(async () => ({snapshot,pending:null,pull:null,slider:10})), setLevelSnapshot: jest.fn(),
     setPullRecord: jest.fn(), getBblPerFootSync: () => 51,
